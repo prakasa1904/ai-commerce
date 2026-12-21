@@ -2,7 +2,8 @@ import React from 'react';
 import { useLocation, useRouter } from '@tanstack/react-router';
 import { useAuthContext } from '../../application/providers/AuthProvider';
 import { Button } from '../../presentation/components/ui/button';
-import { Leaf, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
+import BrandWordmark from '../../presentation/components/atoms/BrandWordmark';
 
 const PAGE_TITLES: Record<string, string> = {
   '/admin': 'Overview',
@@ -32,47 +33,38 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({ mobileOpen, onToggleMo
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-forest/95 backdrop-blur border-b border-forest/60">
-      <div className="max-w-7xl mx-auto px-4 py-3 flex items-center gap-4">
-        <div className="flex items-center gap-3 min-w-0">
-          <span className="shrink-0 rounded-full bg-honey flex h-8 w-8 items-center justify-center text-forest">
-            <Leaf className="h-4 w-4" />
-          </span>
-          <div className="min-w-0">
-            <p className="font-display font-extrabold text-cream text-sm truncate">Farm Marketplace</p>
-            <p className="text-[0.58rem] font-black uppercase tracking-[0.25em] text-cream/60">Admin</p>
-          </div>
+    <header className="sticky top-0 z-50 bg-white border-b border-[#E4E7EB]">
+      <div className="mx-auto flex h-16 w-full max-w-7xl items-center gap-4 px-4">
+        <div className="flex shrink-0 items-center gap-3 min-w-0">
+          <BrandWordmark />
+          <span className="shrink-0 text-[0.62rem] font-black uppercase tracking-[0.25em] text-[#9CA3AF]">Admin</span>
         </div>
 
-        <h1 className="hidden md:block flex-1 text-center font-display font-black text-honey text-base tracking-wide">
-          {pageTitle(pathname)}
-        </h1>
+        <h1 className="hidden md:block flex-1 text-center text-sm font-bold text-[#31353B]">{pageTitle(pathname)}</h1>
 
         <div className="hidden md:flex items-center gap-3">
           {isAdmin && (
-            <span className="rounded-full bg-honey/20 text-honey text-[0.62rem] font-black uppercase tracking-[0.2em] border border-honey/30 px-2.5 py-1">
+            <span className="rounded-md bg-muted text-[0.62rem] font-black uppercase tracking-[0.2em] text-[#6B7280] px-2 py-0.5">
               Platform admin
             </span>
           )}
           {user && (
-            <span className="text-xs text-cream/70 font-medium">
-              {user.username} · {user.role}
-            </span>
+            <span className="text-xs text-[#6B7280]">{user.username} · {user.role}</span>
           )}
-          <Button variant="ghost" size="sm" className="text-cream text-sm hover:text-honey" onClick={signOut}>
+          <Button variant="secondary" size="sm" className="text-sm" onClick={signOut}>
             Sign out
           </Button>
         </div>
 
         <Button
-          variant="ghost"
-          size="icon"
-          className="md:hidden text-cream"
-          aria-label={mobileOpen ? 'Close navigation' : 'Open navigation'}
-          onClick={onToggleMobile}
-        >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </Button>
+         variant="ghost"
+         size="icon"
+          className="md:hidden text-[#6B7280] hover:bg-muted hover:text-[#31353B]"
+         aria-label={mobileOpen ? 'Close navigation' : 'Open navigation'}
+         onClick={onToggleMobile}
+       >
+         {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+       </Button>
       </div>
     </header>
   );

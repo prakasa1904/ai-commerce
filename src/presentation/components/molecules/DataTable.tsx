@@ -67,7 +67,7 @@ export function DataTable<T>({
   const prevDisabled = page <= 1;
 
   const paginationFooter = hasPager ? (
-    <div className="flex items-center justify-between border-t border-wheat/40 px-5 py-3 text-sm text-soil">
+    <div className="flex items-center justify-between border-t border-[#E4E7EB] px-5 py-3 text-sm text-[#6B7280]">
       <span>{rangeText}</span>
       <div className="flex items-center gap-1">
         <Button
@@ -86,33 +86,36 @@ export function DataTable<T>({
   ) : null;
 
   return (
-    <div className={cn('rounded-2xl border border-wheat/60 bg-card shadow-sm', 'overflow-auto', 'max-h-[520px] relative', className)}>
+    <div className={cn('rounded-lg border border-[#E4E7EB] bg-white shadow-sm', 'overflow-auto', 'max-h-[520px] relative', className)}>
       {error ? (
         <Alert variant="destructive" className="border-b border-destructive/50">
-          <AlertTitle>Could not load data</AlertTitle>
+          <AlertTitle>{error.message}</AlertTitle>
           <AlertDescription>The list could not be loaded, possibly because of a server error or an expired session.</AlertDescription>
-          <Button
-            variant="default"
-            size="sm"
-            className="mt-2"
-            onClick={onRetry}
-            disabled={loading}
-          >
-            {loading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <RefreshCw className="h-3.5 w-3.5" />}
-            Retry
-          </Button>
+          {onRetry ? (
+            <Button
+              variant="default"
+              size="sm"
+              className="mt-2"
+              onClick={onRetry}
+              disabled={loading}
+            >
+              {loading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <RefreshCw className="h-3.5 w-3.5" />}
+              Retry
+            </Button>
+          ) : null}
         </Alert>
-      ) : null}
+      ) : (
+        <>
       <div className="min-w-[640px]">
         <table className="w-full min-w-[640px]">
           <thead>
-            <tr className="border-b border-wheat/40 bg-cream/60">
+            <tr className="border-b border-[#E4E7EB]">
               {columns.map((col) => (
                 <th
                   key={col.accessor}
                   scope="col"
                   className={cn(
-                    'sticky top-0 z-10 px-5 py-3 text-left text-[0.62rem] font-black uppercase tracking-[0.2em] text-clay bg-cream/60',
+                    'sticky top-0 z-10 px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-[#6B7280] bg-muted',
                     col.className
                   )}
                 >
@@ -125,30 +128,14 @@ export function DataTable<T>({
           {showSkeletonBody ? (
             <tbody>
               {Array.from({ length: skeletonRows }).map((_, i) => (
-                <tr key={i} className="border-b border-wheat/30 last:border-0">
+                <tr key={i} className="border-b border-[#E4E7EB] last:border-0">
                   {columns.map((col) => (
                     <td key={col.accessor} className="px-5 py-4">
-                      <div className="h-4 w-full max-w-[180px] rounded-sm bg-wheat/70 animate-pulse" />
+                      <div className="h-4 w-full max-w-[180px] rounded-sm bg-muted animate-pulse" />
                     </td>
                   ))}
                 </tr>
               ))}
-            </tbody>
-          ) : data.length === 0 ? (
-            <tbody>
-              <tr>
-                <td colSpan={columns.length} className="px-5 py-12 text-center">
-                  <div className="flex flex-col items-center gap-3">
-                    <div className="h-12 w-12 rounded-full bg-wheat/70 flex items-center justify-center text-forest/30">
-                      <span className="font-black text-2xl leading-none" aria-hidden="true">
-                        ·
-                      </span>
-                    </div>
-                    <div className="text-sm font-medium text-soil/70">{emptyMessage}</div>
-                    {emptyAction ? <div className="mt-2">{emptyAction}</div> : null}
-                  </div>
-                </td>
-              </tr>
             </tbody>
           ) : (
             <tbody>
@@ -158,7 +145,7 @@ export function DataTable<T>({
                   <tr
                     key={key}
                     className={cn(
-                      'border-b border-wheat/30 last:border-0 transition-colors hover:bg-cream/50',
+                      'border-b border-[#E4E7EB] last:border-0 transition-colors hover:bg-muted/60',
                       onRowClick ? 'cursor-pointer' : '',
                       getRowClassName?.(row)
                     )}
@@ -178,12 +165,12 @@ export function DataTable<T>({
                     {columns.map((col, colIndex) => (
                       <td
                         key={col.accessor}
-                        className={cn('px-5 py-3 text-sm text-forest', onRowClick && colIndex === 0 ? 'relative' : '')}
+                        className={cn('px-5 py-3 text-sm text-[#31353B]', onRowClick && colIndex === 0 ? 'relative' : '')}
                       >
                         {onRowClick && colIndex === 0 ? (
                           <button
                             type="button"
-                            className="absolute inset-0 h-full w-full cursor-pointer border-0 bg-transparent p-0 focus-visible:outline-2 focus-visible:outline-forest focus-visible:outline-offset-[-2px] pointer-events-none"
+                            className="absolute inset-0 h-full w-full cursor-pointer border-0 bg-transparent p-0 focus-visible:outline-2 focus-visible:outline-green focus-visible:outline-offset-[-2px] pointer-events-none"
                             onClick={() => onRowClick(row)}
                           />
                         ) : null}
@@ -197,6 +184,21 @@ export function DataTable<T>({
           )}
         </table>
       </div>
+      {!showSkeletonBody && data.length === 0 ? (
+        <div className="px-5 py-12 text-center">
+          <div className="flex flex-col items-center gap-3">
+            <div className="h-12 w-12 rounded-full bg-muted flex items-center justify-center text-[#9CA3AF]">
+              <span className="text-2xl leading-none" aria-hidden="true">
+                ·
+              </span>
+            </div>
+            <div className="text-sm font-medium text-[#6B7280]">{emptyMessage}</div>
+            {emptyAction ? <div className="mt-2">{emptyAction}</div> : null}
+          </div>
+        </div>
+      ) : null}
+        </>
+      )}
       {paginationFooter}
     </div>
   );

@@ -30,21 +30,17 @@ const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-forest px-4">
-      <div className="absolute inset-0 overflow-hidden -z-10">
-        <div aria-hidden="true" className="absolute top-0 left-0 h-96 w-full bg-pine/40" />
-        <div aria-hidden="true" className="absolute bottom-0 right-0 h-96 w-full bg-moss/20" />
-      </div>
-      <div className="w-full max-w-md rounded-[32px] border border-moss/30 bg-cream p-8 shadow-2xl">
+    <div className="min-h-screen flex items-center justify-center bg-muted px-4">
+      <div className="w-full max-w-md rounded-xl border border-[#E4E7EB] bg-white p-8 shadow-sm">
         <div className="flex justify-center mb-8">
           <BrandWordmark />
         </div>
-        <h1 className="text-center text-2xl font-black text-forest font-display">Welcome back to the market</h1>
-        <p className="mt-2 text-center text-sm text-soil/60">Sign in to manage your stalls and produce.</p>
+        <h1 className="text-center text-2xl font-black text-[#31353B]">Welcome back to the market</h1>
+        <p className="mt-2 text-center text-sm text-[#6B7280]">Sign in to manage your stalls and produce.</p>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <label className="block">
-            <span className="text-xs font-display font-black uppercase tracking-wider text-soil/70">Email</span>
+            <span className="text-xs font-black uppercase tracking-wider text-[#6B7280]">Email</span>
             <Input
               type="email"
               value={email}
@@ -52,18 +48,18 @@ const LoginPage: React.FC = () => {
               required
               autoComplete="email"
               autoFocus
-              className="focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2"
+              className="focus-visible:ring-2 focus-visible:ring-green focus-visible:ring-offset-2"
             />
           </label>
           <label className="block">
-            <span className="text-xs font-display font-black uppercase tracking-wider text-soil/70">Password</span>
+            <span className="text-xs font-black uppercase tracking-wider text-[#6B7280]">Password</span>
             <Input
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
               autoComplete="current-password"
-              className="focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2"
+              className="focus-visible:ring-2 focus-visible:ring-green focus-visible:ring-offset-2"
             />
           </label>
           {error && (
@@ -74,7 +70,7 @@ const LoginPage: React.FC = () => {
           )}
           <Button
             type="submit"
-            className="w-full focus-visible:ring-2 focus-visible:ring-honey focus-visible:ring-offset-2"
+            className="w-full bg-green text-white hover:bg-green/90 focus-visible:ring-2 focus-visible:ring-green focus-visible:ring-offset-2"
             disabled={pending}
           >
             {pending ? <Loader2 className="h-4 w-4 animate-spin mr-1.5" /> : null}
@@ -82,8 +78,8 @@ const LoginPage: React.FC = () => {
           </Button>
         </form>
 
-        <p className="mt-5 text-center text-xs text-soil/50">
-          Demo account · <Link to="/" className="text-pine hover:text-clay underline">browse the market</Link>
+        <p className="mt-5 text-center text-xs text-[#9CA3AF]">
+          Demo account · <Link to="/" className="text-green hover:underline underline-offset-4">browse the market</Link>
         </p>
       </div>
     </div>

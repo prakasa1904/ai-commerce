@@ -183,12 +183,12 @@ const ShopDetailPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <p className="font-display text-honey font-bold text-sm tracking-[0.3em] uppercase">Admin · Shop</p>
+          <p className="text-xs font-black uppercase tracking-[0.25em] text-[#9CA3AF]">Admin · Shop</p>
           <div className="mt-2 flex items-center gap-3">
-            <h1 className="text-2xl font-black text-forest font-display">
+            <h1 className="text-2xl font-bold text-[#31353B]">
               {shop ? shop.name || `Shop #${shopId}` : `Shop #${shopId}`}
             </h1>
-            <Link to="/admin/shops" className="text-sm text-pine hover:text-clay transition-colors">← All shops</Link>
+            <Link to="/admin/shops" className="text-sm text-[#6B7280] hover:text-green transition-colors">← All shops</Link>
           </div>
         </div>
         <div className="flex items-center gap-2">
@@ -204,35 +204,36 @@ const ShopDetailPage: React.FC = () => {
       {tab === 'members' ? (
         <TabsPanel id="panel-0" aria-labelledby="tab-0">
         <section className="pt-6">
-          <h2 className="text-lg font-black text-forest font-display">Members</h2>
-          <p className="text-sm text-soil/60 mt-1">
-            Invite other users by choosing an account. <span className="font-black text-forest">Shop admins</span> have full CRUD access;
-            <span className="font-black text-forest"> members</span> can update but cannot delete.
+          <h2 className="text-lg font-bold text-[#31353B]">Members</h2>
+          <p className="text-sm text-[#6B7280] mt-1">
+            Invite other users by choosing an account. <span className="font-semibold text-[#31353B]">Shop admins</span> have full CRUD access;
+            <span className="font-semibold text-[#31353B]"> members</span> can update but cannot delete.
           </p>
           <div className="mt-4">
-            <Select
-              value={selectedUserId}
-              onChange={handleInviteChange}
-              disabled={usersLoading}
-              className="rounded-full"
-            >
-              <option value="">Choose a user to invite…</option>
+           <Select
+             value={selectedUserId}
+             onChange={handleInviteChange}
+             disabled={usersLoading}
+              className="w-full"
+           >
+             <option value="">Choose a user to invite…</option>
               {users.filter((u: AdminUser) => !u.deletedAt).map((u: AdminUser) => (
                 <option key={u.id} value={u.id}>{u.username} ({u.email})</option>
               ))}
             </Select>
           </div>
+          <div className="overflow-x-auto">
           <DataTable
             columns={[
               { header: 'Member', accessor: 'username', render: (m: ShopMember) => (
                 <div>
                   <div className="font-semibold">{m.username}</div>
-                  <div className="text-xs text-soil/60">{m.email}</div>
+                  <div className="text-xs text-[#6B7280]">{m.email}</div>
                 </div>
               ) },
               { header: 'Role', accessor: 'role', render: (m: ShopMember) => (
                 m.role === 'admin' ? (
-                  <Badge variant="secondary"><ShieldCheck className="h-3 w-3 mr-1" /> Shop admin</Badge>
+                  <Badge><ShieldCheck className="h-3 w-3 mr-1" /> Shop admin</Badge>
                 ) : (
                   <Badge>Member</Badge>
                 )
@@ -240,7 +241,7 @@ const ShopDetailPage: React.FC = () => {
               { header: 'Actions', accessor: 'userId', className: 'w-36', render: (m: ShopMember) => (
                 <div className="flex items-center gap-1.5">
                   {m.role === 'non_admin' && (
-                    <button type="button" className="h-8 px-2 rounded-md text-xs text-forest/70 hover:text-forest" onClick={() => setPromotingId(m.userId)}>Make admin</button>
+                    <button type="button" className="h-8 px-2 rounded-md text-xs text-[#6B7280] hover:text-[#31353B]" onClick={() => setPromotingId(m.userId)}>Make admin</button>
                   )}
                   <button type="button" aria-label="Remove" className="h-8 px-2 rounded-md text-rose-600 hover:text-rose-700" onClick={() => setRemovingMemberId(m.userId)}>
                     <Trash2 className="h-3.5 w-3.5" />
@@ -252,40 +253,43 @@ const ShopDetailPage: React.FC = () => {
             loading={membersLoading}
             emptyMessage="No members yet. Invite a user above."
           />
+          </div>
         </section>
         </TabsPanel>
       ) : (
         <TabsPanel id="panel-1" aria-labelledby="tab-1">
-        <section className="pt-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <h2 className="text-lg font-black text-forest font-display">Products in this shop</h2>
-            <Button variant="secondary" size="sm" onClick={() => navigate({ to: '/admin/products' })}>
-              <Package className="h-4 w-4 mr-1.5" /> Link products
-            </Button>
-          </div>
-          <DataTable
-            columns={[
-              { header: 'Product', accessor: 'productName', render: (p: { productName: string }) => (
-                <span className="font-semibold">{p.productName}</span>
-              ) },
-              { header: 'Price', accessor: 'price', render: (p: { price: number | null }) => p.price ? `Rp${p.price.toLocaleString('id-ID')}` : '—' },
-              { header: 'Stock', accessor: 'stock' },
-              { header: 'Actions', accessor: 'productId', className: 'w-32', render: (p: { productId: number; productName: string }) => (
-                <button type="button" aria-label="Remove" className="h-8 px-2 rounded-md text-rose-600 hover:text-rose-700" onClick={() => setUnlinking({ productId: p.productId, productName: p.productName })}>
-                  <Trash2 className="h-3.5 w-3.5" />
-                </button>
-              ) },
-            ]}
-            data={productShops}
-            loading={productsLoading}
-            emptyMessage="No products linked to this shop yet."
-            emptyAction={
-              <Button variant="default" size="sm" onClick={() => navigate({ to: '/admin/products' })}>
+          <section className="pt-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <h2 className="text-lg font-bold text-[#31353B]">Products in this shop</h2>
+              <Button variant="secondary" size="sm" onClick={() => navigate({ to: '/admin/products' })}>
                 <Package className="h-4 w-4 mr-1.5" /> Link products
               </Button>
-            }
-            />
-        </section>
+            </div>
+            <div className="overflow-x-auto">
+              <DataTable
+                columns={[
+                  { header: 'Product', accessor: 'productName', render: (p: { productName: string }) => (
+                    <span className="font-semibold">{p.productName}</span>
+                  ) },
+                  { header: 'Price', accessor: 'price', render: (p: { price: number | null }) => p.price ? `Rp${p.price.toLocaleString('id-ID')}` : '—' },
+                  { header: 'Stock', accessor: 'stock' },
+                  { header: 'Actions', accessor: 'productId', className: 'w-32', render: (p: { productId: number; productName: string }) => (
+                    <button type="button" aria-label="Remove" className="h-8 px-2 rounded-md text-rose-600 hover:text-rose-700" onClick={() => setUnlinking({ productId: p.productId, productName: p.productName })}>
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  ) },
+                ]}
+                data={productShops}
+                loading={productsLoading}
+                emptyMessage="No products linked to this shop yet."
+                emptyAction={
+                  <Button variant="default" size="sm" onClick={() => navigate({ to: '/admin/products' })}>
+                    <Package className="h-4 w-4 mr-1.5" /> Link products
+                  </Button>
+                }
+              />
+            </div>
+          </section>
         </TabsPanel>
       )}
 
@@ -350,7 +354,7 @@ const ShopDetailPage: React.FC = () => {
             />
           </div>
           <label className="block">
-            <span className="text-xs font-display font-black uppercase tracking-wider text-soil/70">Description</span>
+            <span className="text-xs font-black uppercase tracking-wider text-[#6B7280]">Description</span>
             <textarea
               value={form.description}
               onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}

@@ -18,6 +18,16 @@ interface JwtUser {
   isAdmin: boolean;
 }
 
+export class HttpError extends Error {
+  readonly status: number;
+
+  constructor(message: string, status: number) {
+    super(message);
+    this.name = 'HttpError';
+    this.status = status;
+  }
+}
+
 function headers(token: string) {
   return { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' };
 }
@@ -55,7 +65,7 @@ export const adminApi = {
 
   listUsers: (token: string, opts?: { q?: string; includeDeleted?: boolean }) =>
     fetch(`${API}/users${toQuery(opts)}`, { headers: headers(token) }).then((res) => {
-      if (!res.ok) throw new Error('Users fetch failed');
+      if (!res.ok) throw new HttpError('Users fetch failed', res.status);
       return res.json() as Promise<AdminUsersResponse>;
     }),
 

@@ -1,23 +1,16 @@
-import React, { useState } from 'react';
-import type { ProductCategory } from '../../domain/types/product';
-import Hero from './Hero';
-import GridViewCategory from '../../presentation/components/molecules/GridViewCategory';
-import GridViewProduct from '../../presentation/components/molecules/GridViewProduct';
+import React from 'react';
+import PromoCarousel from './PromoCarousel';
+import CategoryTiles from './CategoryTiles';
 import FreshPickings from './FreshPickings';
+import GridViewProduct from '../../presentation/components/molecules/GridViewProduct';
 import SubscriptionBand from './SubscriptionBand';
-
-const HomePage: React.FC = () => {
-  const [activeCategory, setActiveCategory] = useState<ProductCategory | 'all'>('all');
-
-  return (
-    <main className="flex-1">
-      <Hero />
-      <GridViewCategory onSelect={setActiveCategory} active={activeCategory} />
-      <GridViewProduct activeCategory={activeCategory} onCategoryChange={setActiveCategory} />
-      <FreshPickings />
-      <SubscriptionBand />
-    </main>
-  );
-};
-
+const HomePage: React.FC = () => (
+  <main className="flex-1">
+    <PromoCarousel />
+    <CategoryTiles />
+    <FreshPickings />
+    <GridViewProduct />
+    <SubscriptionBand />
+  </main>
+);
 export default HomePage;

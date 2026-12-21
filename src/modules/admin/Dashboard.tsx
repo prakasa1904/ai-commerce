@@ -19,29 +19,29 @@ const StatCard: React.FC<{ stats: AdminStats; card: { label: string; icon: IconC
   stats,
   card: { label, icon: Icon, value, sub },
 }) => (
-  <Card className="border-wheat/60">
+  <Card className="rounded-lg border border-[#E4E7EB] bg-white shadow-sm">
     <CardHeader className="flex-row items-center gap-3 space-y-0 p-5 pb-2">
-      <span className="shrink-0 rounded-xl bg-forest/10 h-10 w-10 flex items-center justify-center text-forest">
+      <span className="shrink-0 rounded-lg bg-green/10 h-10 w-10 flex items-center justify-center text-green">
         <Icon className="h-5 w-5" />
       </span>
-      <p className="font-display text-[0.62rem] font-black uppercase tracking-[0.2em] text-clay">{label}</p>
+      <p className="text-xs font-bold uppercase tracking-wide text-[#6B7280]">{label}</p>
     </CardHeader>
     <CardContent className="px-5 pt-2 pb-5">
-      <p className="font-display font-black text-4xl leading-none text-forest tabular-nums">{value(stats)}</p>
-      <p className="mt-1 text-xs text-soil/60">{sub(stats)}</p>
+      <p className="text-4xl font-bold leading-none text-[#31353B] tabular-nums">{value(stats)}</p>
+      <p className="mt-1 text-xs text-[#6B7280]">{sub(stats)}</p>
     </CardContent>
   </Card>
 );
 
 const StatCardSkeleton: React.FC = () => (
-  <Card className="border-wheat/60">
+  <Card className="rounded-lg border border-[#E4E7EB] bg-white shadow-sm">
     <CardHeader className="flex-row items-center gap-3 space-y-0 p-5 pb-2">
-      <div className="h-10 w-10 rounded-xl bg-wheat/70 animate-pulse" />
-      <div className="h-4 w-24 rounded-sm bg-wheat/70 animate-pulse" />
+      <div className="h-10 w-10 rounded-lg bg-muted animate-pulse" />
+      <div className="h-4 w-24 rounded-sm bg-muted animate-pulse" />
     </CardHeader>
     <CardContent className="px-5 pt-2 pb-5">
-      <div className="h-9 w-20 rounded-sm bg-wheat/70 animate-pulse" />
-      <div className="mt-1 h-3 w-32 rounded-sm bg-wheat/70 animate-pulse" />
+      <div className="h-9 w-20 rounded-sm bg-muted animate-pulse" />
+      <div className="mt-1 h-3 w-32 rounded-sm bg-muted animate-pulse" />
     </CardContent>
   </Card>
 );
@@ -58,33 +58,33 @@ const ManageCard: React.FC<{ stats: AdminStats; card: { to: string; icon: IconCo
 }) => (
   <Link
     to={to}
-    className="group rounded-2xl border border-wheat/60 bg-card p-5 hover:border-honey/60 hover:shadow-md transition-all"
+    className="group rounded-lg border border-[#E4E7EB] bg-white p-5 shadow-sm hover:shadow-md transition-all"
   >
     <div className="flex items-start justify-between gap-4">
-      <span className="shrink-0 rounded-xl bg-forest/10 h-10 w-10 flex items-center justify-center text-forest">
+      <span className="shrink-0 rounded-lg bg-green/10 h-10 w-10 flex items-center justify-center text-green">
         <Icon className="h-5 w-5" />
       </span>
       <div className="min-w-0 flex-1">
-        <h3 className="font-display font-black text-forest">{title}</h3>
-        <p className="mt-1 text-xs text-soil/70">{desc}</p>
+        <h3 className="font-semibold text-[#31353B]">{title}</h3>
+        <p className="mt-1 text-xs text-[#6B7280]">{desc}</p>
       </div>
-      <span className="shrink-0 flex items-center gap-2 self-start font-display font-black text-2xl text-pine tabular-nums">
+      <span className="shrink-0 flex items-center gap-2 self-start text-2xl font-bold text-[#31353B] tabular-nums">
         {count(stats)}
-        <ChevronRight className="h-4 w-4 text-forest/40 group-hover:translate-x-1 group-hover:text-clay transition-all" />
+        <ChevronRight className="h-4 w-4 text-[#9CA3AF] group-hover:translate-x-1 group-hover:text-green transition-all" />
       </span>
     </div>
   </Link>
 );
 
 const ManageCardSkeleton: React.FC = () => (
-  <div className="rounded-2xl border border-wheat/60 bg-card p-5">
+  <div className="rounded-lg border border-[#E4E7EB] bg-white p-5">
     <div className="flex items-start justify-between gap-4">
-      <div className="h-10 w-10 shrink-0 rounded-xl bg-wheat/70 animate-pulse" />
+      <div className="h-10 w-10 shrink-0 rounded-lg bg-muted animate-pulse" />
       <div className="min-w-0 flex-1 space-y-2">
-        <div className="h-4 w-28 rounded-sm bg-wheat/70 animate-pulse" />
-        <div className="h-3 w-full max-w-[70%] rounded-sm bg-wheat/70 animate-pulse" />
+        <div className="h-4 w-28 rounded-sm bg-muted animate-pulse" />
+        <div className="h-3 w-full max-w-[70%] rounded-sm bg-muted animate-pulse" />
       </div>
-      <div className="h-7 w-12 shrink-0 rounded-sm bg-wheat/70 animate-pulse" />
+      <div className="h-7 w-12 shrink-0 rounded-sm bg-muted animate-pulse" />
     </div>
   </div>
 );
@@ -108,9 +108,9 @@ const AdminDashboard: React.FC = () => {
   return (
     <div className="space-y-6">
       <div>
-        <p className="font-display text-honey font-bold text-sm tracking-[0.3em] uppercase">Admin</p>
-        <h1 className="mt-2 text-3xl font-black text-forest font-display">Dashboard</h1>
-        <p className="mt-1 text-sm text-soil/60">Overview of users, shops and products managed through the marketplace.</p>
+        <p className="text-xs font-black uppercase tracking-[0.25em] text-[#9CA3AF]">Admin · Dashboard</p>
+        <h1 className="mt-2 text-2xl font-bold text-[#31353B]">Dashboard</h1>
+        <p className="mt-1 text-sm text-[#6B7280]">Overview of users, shops and products managed through the marketplace.</p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
@@ -120,7 +120,7 @@ const AdminDashboard: React.FC = () => {
       </div>
 
       <section>
-        <p className="font-display text-clay font-black text-[0.68rem] uppercase tracking-[0.25em]">Manage your data</p>
+        <p className="text-xs font-black uppercase tracking-wide text-[#9CA3AF]">Manage your data</p>
         <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-4">
           {isLoading && showSkeleton
             ? Array.from({ length: 3 }, (_, i) => <ManageCardSkeleton key={i} />)

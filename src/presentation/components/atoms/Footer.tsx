@@ -1,18 +1,63 @@
 import React from 'react';
-import { ALL_CATEGORIES } from '../../../domain/types/product';
-import categoryMarks from './CategoryMark';
-
+import { Link } from '@tanstack/react-router';
+import type { ProductCategory } from '../../../domain/types/product';
+import { ALL_CATEGORIES, categoryLabels } from '../../../domain/types/product';
+import LeafMark from './LeafMark';
+const footerLink = 'text-sm text-[#6B7280] hover:text-[#31353B] transition-colors';
 const Footer: React.FC = () => (
-  <footer className="border-t border-forest/60 bg-forest shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]">
+  <footer className="bg-[#F3F4F5] border-t border-[#E4E7EB]">
     <div className="mx-auto max-w-7xl px-4 py-12">
-      <div className="flex flex-col items-center justify-between gap-6 sm:flex-row">
-        <div className="flex items-center gap-3">
-          <svg className="h-8 w-8 text-honey" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M24 4C17 12 12 20 12 28v8a4 4 0 0 0 4 4h7l2 10 9-12a4 4 0 0 0-2-6.9 8 8 0 0 1-.4-1.8L38 30h2a4 4 0 0 0 4-4v-8c0-8-5-16-12-20z" /><circle cx="24" cy="28" r="3" fill="#F6F1E4" /></svg>
-          <span className="font-display font-extrabold text-cream text-lg">Farm Marketplace</span>
+      <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:grid-cols-5">
+        <div className="sm:col-span-2">
+          <Link to="/" className="flex items-center gap-2.5" aria-label="Farm Marketplace home">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-green text-white">
+              <LeafMark />
+            </span>
+            <span className="text-base font-black tracking-tight text-[#31353B]">Farm Marketplace</span>
+          </Link>
+          <p className="mt-3 max-w-xs text-sm leading-relaxed text-[#9CA3AF]">
+            Fresh local produce from the farmers who grow it, delivered the same day you order.
+          </p>
         </div>
-        <p className="max-w-md text-center text-sm text-cream/60 sm:text-right">Fresh local produce from the farmers who grow it. Harvested at dawn, at your door by noon.</p>
+        <div>
+          <h3 className="mb-3 text-xs font-black uppercase tracking-[0.2em] text-[#9CA3AF]">Shop</h3>
+          <ul className="space-y-2">
+            {ALL_CATEGORIES.map((category: ProductCategory) => (
+              <li key={category}>
+                <Link to="/cat/$categoryID" params={{ categoryID: category }} className={footerLink}>
+                  {categoryLabels[category]}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3 className="mb-3 text-xs font-black uppercase tracking-[0.2em] text-[#9CA3AF]">Support</h3>
+          <ul className="space-y-2">
+            <li><span className={footerLink}>Help center</span></li>
+            <li><span className={footerLink}>Delivery &amp; shipping</span></li>
+            <li><span className={footerLink}>Returns &amp; refunds</span></li>
+            <li><span className={footerLink}>Contact us</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 className="mb-3 text-xs font-black uppercase tracking-[0.2em] text-[#9CA3AF]">Company</h3>
+          <ul className="space-y-2">
+            <li><Link to="/" className={footerLink}>About us</Link></li>
+            <li><Link to="/" className={footerLink}>Sustainability</Link></li>
+            <li><Link to="/" className={footerLink}>Careers</Link></li>
+            <li><Link to="/" className={footerLink}>Press</Link></li>
+          </ul>
+        </div>
       </div>
-      <div className="mt-8 flex items-center justify-center gap-3 border-t border-forest/60 pt-8">{ALL_CATEGORIES.map((category) => { const Mark = categoryMarks[category]; return <Mark key={category} className="text-cream/60" />; })}</div>
+      <div className="mt-10 flex flex-col items-start gap-2 border-t border-[#E4E7EB] pt-6 text-xs text-[#9CA3AF] sm:flex-row sm:items-center sm:justify-between">
+        <p>© {new Date().getFullYear()} Farm Marketplace. All rights reserved.</p>
+        <div className="flex items-center gap-4">
+          <span>Terms</span>
+          <span>Privacy</span>
+          <span>Farm-fresh guarantee</span>
+        </div>
+      </div>
     </div>
   </footer>
 );

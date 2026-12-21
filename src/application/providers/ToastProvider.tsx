@@ -95,9 +95,9 @@ const iconFor: Record<ToastVariant, React.ComponentType<{ className?: string }>>
 };
 
 const variantClasses: Record<ToastVariant, string> = {
-  default: 'border-wheat/60 bg-card text-forest',
-  success: 'border-moss/50 bg-moss/10 text-forest',
-  destructive: 'border-rose/40 bg-rose/10 text-rose',
+  default: 'border-[#E4E7EB] bg-white text-[#31353B]',
+  success: 'border-green/50 bg-green/10 text-[#31353B]',
+  destructive: 'border-destructive/40 bg-destructive/10 text-destructive',
 };
 
 function ToastViewport({ toasts, dismiss }: { toasts: Toast[]; dismiss: (id: number) => void }) {

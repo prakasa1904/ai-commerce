@@ -7,9 +7,9 @@ const skeletonVariants = cva('animate-pulse', {
   variants: {
     variant: {
       default: 'rounded-md bg-muted',
-      card: 'rounded-2xl bg-wheat/50',
-      image: 'aspect-[4/5] rounded-xl bg-wheat/50',
-      text: 'h-4 w-full rounded-md bg-wheat/50',
+      card: 'rounded-2xl bg-muted',
+      image: 'aspect-[4/5] rounded-xl bg-muted',
+      text: 'h-4 w-full rounded-md bg-muted',
     },
   },
   defaultVariants: {
