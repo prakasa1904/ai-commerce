@@ -5,6 +5,7 @@
 @theme {
   --font-display: "Raleway", ui-serif, Georgia, serif;
   --font-body: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body-stack: "Public Sans", ui-sans-serif, system-ui, sans-serif;
 
   --color-forest: #1E3B2C;
   --color-pine: #284B38;
@@ -18,6 +19,7 @@
   --color-rose: #b3261e;
   --color-kraft: #F0E4C8;
   --color-ink: #2A2218;
+  --color-green: #03AC0E;
 
   --color-card: hsl(var(--card));
   --color-card-foreground: hsl(var(--card-foreground));
@@ -59,29 +61,29 @@
 
     --radius: 0.5rem;
 
-    --background: 39 48% 93%;
-    --foreground: 22 30% 22%;
-    --card: 34 56% 96%;
-    --card-foreground: 22 30% 22%;
+    --background: 0 0% 100%;
+    --foreground: 220 9% 21%;
+    --card: 0 0% 100%;
+    --card-foreground: 220 25% 18%;
 
-    --primary: 152 33% 17%;
-    --primary-foreground: 34 56% 96%;
+    --primary: 124 97% 34%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 105 21% 52%;
-    --secondary-foreground: 34 56% 96%;
+    --secondary: 220 10% 88%;
+    --secondary-foreground: 220 25% 18%;
 
-    --muted: 34 20% 90%;
-    --muted-foreground: 22 30% 22% / 0.65;
+    --muted: 214 20% 96%;
+    --muted-foreground: 220 10% 45%;
 
-    --accent: 105 21% 52%;
-    --accent-foreground: 22 30% 22%;
+    --accent: 124 97% 88%;
+    --accent-foreground: 124 60% 28%;
 
-    --destructive: 10 43% 42%;
-    --destructive-foreground: 34 56% 96%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 39 30% 85%;
-    --input: 39 30% 85%;
-    --ring: 37 76% 54%;
+    --border: 220 12% 80%;
+    --input: 220 12% 80%;
+    --ring: 124 97% 34%;
   }
   html {
     scroll-behavior: smooth;
@@ -90,11 +92,9 @@
     font-family: var(--font-body);
     color: hsl(var(--foreground));
     background-color: hsl(var(--background));
-    background-image: radial-gradient(circle at 20% 30%, rgba(90,80,60,.04) 0 1px, transparent 2px), radial-gradient(circle at 75% 72%, rgba(90,80,60,.03) 0 1px, transparent 2px);
-    background-size: 100% 100%;
   }
-  h1, h2, h3, .font-display {
-    font-family: var(--font-display);
+  h1, h2, h3 {
+    font-family: var(--font-body-stack);
   }
 }
 
@@ -117,5 +117,14 @@
   to {
     opacity: 1;
     transform: translateX(0);
+  }
+}
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
   }
 }

@@ -1,21 +1,28 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { useRouter } from '@tanstack/react-router';
+import { ArrowRight } from 'lucide-react';
+import { Link } from '@tanstack/react-router';
 import { useProducts } from '../../application/hooks/useProducts';
-import AisleHeader from '../../presentation/components/atoms/AisleHeader';
 import GridViewCategory from '../../presentation/components/molecules/GridViewCategory';
 import ProductCard from '../../presentation/components/atoms/ProductCard';
-
-const CategoryListPage: React.FC = () => {
+interface CategoryListPageProps {
+  query: string;
+}
+const CategoryListPage: React.FC<CategoryListPageProps> = ({ query }) => {
   const router = useRouter();
   const { data: products } = useProducts();
-  const featured = products?.slice(0, 8) ?? [];
-
+  const featured = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const list = q ? (products ?? []).filter((p) => p.title.toLowerCase().includes(q)) : (products ?? []);
+    return list.slice(0, 8);
+  }, [products, query]);
   return (
     <main className="flex-1">
-      <section id="categories" className="px-4 py-10 scroll-mt-16">
-        <div className="max-w-7xl mx-auto">
-          <AisleHeader title="Browse the aisle" />
-          <div className="mt-8">
+      <section id="categories" className="px-4 py-8 scroll-mt-24">
+        <div className="mx-auto max-w-7xl">
+          <h1 className="text-2xl font-black tracking-tight text-[#31353B]">Shop by category</h1>
+          <p className="mt-1 text-sm text-[#9CA3AF]">Everything fresh from the market, grouped by aisle.</p>
+          <div className="mt-6">
             <GridViewCategory
               active="all"
               showHeading={false}
@@ -25,25 +32,42 @@ const CategoryListPage: React.FC = () => {
                 }
               }}
             />
-            <p className="mt-8 text-center text-sm text-soil/60 font-display tracking-wide uppercase">Picked this morning · delivered by evening</p>
           </div>
         </div>
       </section>
-      <section id="featured" className="px-4 py-10">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-10">
-            <p className="font-display text-honey font-bold text-sm tracking-[0.3em] uppercase">Shop</p>
-            <h2 className="mt-3 text-3xl font-black text-forest font-display">Today&apos;s harvest</h2>
+      <section id="featured" aria-label="Featured products" className="px-4 py-8">
+        <div className="mx-auto max-w-7xl">
+          <div className="flex items-end justify-between gap-4">
+            <div>
+              <h2 className="text-2xl font-black tracking-tight text-[#31353B]">
+                {query.trim() ? `Search results for "${query.trim()}"` : 'Featured fresh'}
+              </h2>
+              <p className="mt-1 text-sm text-[#9CA3AF]">
+                {featured.length} items{query.trim() && products ? ` of ${products.length} in the market` : ''}
+              </p>
+            </div>
+            {!query.trim() && (
+              <Link to="/" className="shrink-0 inline-flex items-center gap-1 text-sm font-semibold text-green hover:underline underline-offset-4">
+                View the full market <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            )}
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {featured.map((p) => (
-              <ProductCard key={p.id} product={p} />
-            ))}
-          </div>
+          {featured.length > 0 ? (
+            <div className="mt-6 grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+              {featured.map((p) => (
+                <ProductCard key={p.id} product={p} />
+              ))}
+            </div>
+          ) : (
+            <div className="mt-6 py-16 text-center">
+              <p className="text-sm font-black uppercase tracking-[0.2em] text-[#9CA3AF]">No results</p>
+              <h3 className="mt-3 text-2xl font-black text-[#31353B]">Nothing matches that search</h3>
+              <p className="mt-2 text-sm text-[#9CA3AF]">Try a different word, or browse the categories above.</p>
+            </div>
+          )}
         </div>
       </section>
     </main>
   );
 };
-
 export default CategoryListPage;

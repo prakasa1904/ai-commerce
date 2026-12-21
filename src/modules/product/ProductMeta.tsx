@@ -1,41 +1,19 @@
+import { Badge } from '../../presentation/components/ui/badge';
 import type { Product } from '../../domain/types/product';
-import { categoryLabels } from './productUtils';
-import categoryMarks from '../../presentation/components/atoms/CategoryMark';
-
 interface ProductMetaProps {
   product: Product;
 }
-
-const ProductMeta = ({ product }: ProductMetaProps) => {
-  const Mark = categoryMarks[product.category];
-
-  return (
-    <div className="hidden lg:flex flex-col gap-7">
-      <div className="flex flex-wrap items-center gap-3 gap-y-4">
-        {product.wholesale && (
-          <span className="inline-flex items-center gap-1 bg-clay/15 text-clay font-display font-black text-[0.68rem] uppercase tracking-[0.18em] px-2.5 py-1 rounded-full">
-            Wholesale lot
-          </span>
-        )}
-        <span className="inline-flex items-center gap-1.5 text-[0.75rem] font-display font-black uppercase tracking-[0.12em] text-soil/60">
-          Harvested today · local farm
-        </span>
-      </div>
-
-      <div className="flex items-center gap-3">
-        <span className="rounded-full bg-wheat shadow-sm flex h-9 w-9 items-center justify-center text-forest">
-          <Mark className="h-5 w-5" aria-label={categoryLabels[product.category]} />
-        </span>
-        <span className="font-display font-black text-[0.68rem] uppercase tracking-[0.25em] text-honey">
-          {categoryLabels[product.category]}
-        </span>
-      </div>
-
-      <h1 className="font-display font-black text-3xl lg:text-5xl leading-[1.05] tracking-tight text-forest">
-        {product.title}
-      </h1>
+const ProductMeta = ({ product }: ProductMetaProps) => (
+  <div className="hidden lg:flex flex-col gap-5">
+    <div className="flex flex-wrap items-center gap-2">
+      {product.wholesale && <Badge className="bg-[#E8F6E9] text-green border-green">Wholesale</Badge>}
+      <span className="inline-flex items-center gap-1 text-[0.75rem] font-medium uppercase tracking-[0.12em] text-[#9CA3AF]">
+        Harvested today · local farm
+      </span>
     </div>
-  );
-};
-
+    <h1 className="text-3xl font-black leading-[1.1] tracking-tight text-[#31353B]">
+      {product.title}
+    </h1>
+  </div>
+);
 export default ProductMeta;

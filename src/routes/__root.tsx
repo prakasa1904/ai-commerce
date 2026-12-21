@@ -6,9 +6,9 @@ const RootLayout = () => {
   const { pathname } = useLocation();
   const isAdmin = pathname.startsWith('/admin');
   return (
-    <div className="min-h-screen flex flex-col bg-wheat">
+    <div className="min-h-screen flex flex-col">
       {!isAdmin && <Header />}
-      <main className={isAdmin ? 'flex-1 bg-wheat' : 'flex-1'}>
+      <main className={isAdmin ? 'flex-1 bg-muted' : 'flex-1'}>
         <Outlet />
       </main>
       {!isAdmin && <Footer />}
