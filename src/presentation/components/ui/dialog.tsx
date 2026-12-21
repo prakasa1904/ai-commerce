@@ -80,35 +80,35 @@ export const Dialog = ({
       role="dialog"
       aria-labelledby={titleId}
     >
-      <div className="fixed inset-0 bg-forest/60 backdrop-blur-sm" aria-hidden="true" />
+      <div className="fixed inset-0 bg-black/40 backdrop-blur-sm" aria-hidden="true" />
       <div
         className={cn(
-          'relative mx-4 w-full max-w-2xl rounded-2xl bg-card border border-wheat/60 shadow-2xl outline-none',
+          'relative mx-4 w-full max-w-2xl rounded-lg bg-white border border-[#E4E7EB] shadow-md outline-none',
           className
         )}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-wheat/40 px-6 py-4">
+        <div className="flex items-start justify-between gap-4 border-b border-[#E4E7EB] px-6 py-4">
           <div>
-            <h3 id={titleId} className="font-display font-black text-lg text-forest">
+            <h3 id={titleId} className="text-lg font-bold text-[#31353B]">
               {title}
             </h3>
-            {description && <p className="mt-1 text-sm text-soil/60">{description}</p>}
+            {description && <p className="mt-1 text-sm text-[#6B7280]">{description}</p>}
           </div>
           <button
             type="button"
             aria-label="Close dialog"
             onClick={() => onOpenChange(false)}
-            className="text-forest/70 hover:text-forest transition-colors rounded-full p-1.5"
+            className="text-[#6B7280] hover:text-[#31353B] transition-colors rounded-full p-1.5"
           >
-            <span className="font-black text-xl leading-none" aria-hidden="true">
+            <span className="text-xl leading-none" aria-hidden="true">
               &times;
             </span>
           </button>
         </div>
         <div className="px-6 py-4">{children}</div>
         {footer && (
-          <div className="flex items-center justify-end gap-3 border-t border-wheat/40 px-6 py-4">{footer}</div>
+          <div className="flex items-center justify-end gap-3 border-t border-[#E4E7EB] px-6 py-4">{footer}</div>
         )}
       </div>
     </div>,

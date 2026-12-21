@@ -59,7 +59,7 @@ const TabsList = React.forwardRef<HTMLDivElement, TabsListProps>(({ className, .
       aria-orientation="horizontal"
       onKeyDown={handleKeyDown}
       className={cn(
-        'inline-flex items-center justify-start rounded-md border border-wheat/40 bg-cream/60 p-1',
+        'inline-flex items-center justify-start rounded-md border border-[#E4E7EB] bg-white p-1',
         className
       )}
       {...props}
@@ -83,7 +83,7 @@ const TabsTrigger = React.forwardRef<HTMLButtonElement, TabsTriggerProps>(
           'inline-flex items-center rounded-sm px-3.5 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
           active
             ? 'bg-primary text-primary-foreground shadow-sm'
-            : 'text-forest/70 hover:bg-wheat/50 hover:text-forest',
+            : 'text-[#6B7280] hover:bg-muted hover:text-[#31353B]',
           className
         )}
         {...props}

@@ -57,9 +57,9 @@ const ShopsPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <p className="font-display text-honey font-bold text-sm tracking-[0.3em] uppercase">Admin · Shops</p>
-          <h2 className="mt-2 text-2xl font-black text-forest font-display">Stalls &amp; stands</h2>
-          <p className="mt-1 text-sm text-soil/60">Shops hold products and can invite other users as members. Each shop has a single address.</p>
+          <p className="text-xs font-black uppercase tracking-[0.25em] text-[#9CA3AF]">Admin · Shops</p>
+          <h2 className="mt-2 text-2xl font-bold text-[#31353B]">Stalls &amp; stands</h2>
+          <p className="mt-1 text-sm text-[#6B7280]">Shops hold products and can invite other users as members. Each shop has a single address.</p>
         </div>
         <Button onClick={openCreate} className="shrink-0">
           <Store className="h-4 w-4 mr-1.5" /> New shop
@@ -72,26 +72,27 @@ const ShopsPage: React.FC = () => {
           placeholder="Search by name…"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          className="max-w-md rounded-full"
+          className="max-w-md rounded-lg bg-[#F9FAFB] border-secondary focus-visible:ring-green"
         />
-        <label className="inline-flex items-center gap-2 text-sm text-soil/70">
-          <input type="checkbox" checked={showDeleted} onChange={(e) => setShowDeleted(e.target.checked)} className="rounded border-wheat/60 bg-card accent-forest" />
+        <label className="inline-flex items-center gap-2 text-sm text-[#6B7280]">
+          <input type="checkbox" checked={showDeleted} onChange={(e) => setShowDeleted(e.target.checked)} className="rounded border-[#E4E7EB] bg-white accent-green" />
           Show removed
         </label>
       </div>
 
+      <div className="overflow-x-auto">
       <DataTable
         columns={[
           { header: 'Shop', accessor: 'name', render: (s: AdminShop) => (
-            <Link to="/admin/shops/$shopId" params={{ shopId: String(s.id) }} className="font-semibold text-forest hover:text-clay transition-colors">{s.name}</Link>
+            <Link to="/admin/shops/$shopId" params={{ shopId: String(s.id) }} className="font-semibold text-[#31353B] hover:text-green transition-colors">{s.name}</Link>
           ) },
           { header: 'Owner', accessor: 'ownerUsername' },
-          { header: 'Status', accessor: 'deletedAt', render: (s: AdminShop) => s.deletedAt ? <Badge variant="destructive">Removed</Badge> : <Badge variant="secondary">Active</Badge> },
+          { header: 'Status', accessor: 'deletedAt', render: (s: AdminShop) => s.deletedAt ? <Badge className="bg-[#E5E7EB] text-[#6B7280]">Removed</Badge> : <Badge variant="secondary">Active</Badge> },
           { header: 'Actions', accessor: 'id', className: 'w-40', render: (s: AdminShop) => (
             <div className="flex items-center gap-1.5">
-              <button type="button" className="h-8 px-2 rounded-md text-forest/70 hover:text-forest text-xs" onClick={() => openEdit(s)}>Edit</button>
+              <button type="button" className="h-8 px-2 rounded-md text-[#6B7280] hover:text-[#31353B] text-xs" onClick={() => openEdit(s)}>Edit</button>
               {s.deletedAt ? (
-                <button type="button" aria-label="Restore" className="h-8 px-2 rounded-md text-forest/70 hover:text-forest" onClick={() => setRestoringId(s.id)}><RotateCw className="h-3.5 w-3.5" /></button>
+                <button type="button" aria-label="Restore" className="h-8 px-2 rounded-md text-[#6B7280] hover:text-[#31353B]" onClick={() => setRestoringId(s.id)}><RotateCw className="h-3.5 w-3.5" /></button>
               ) : (
                 <button type="button" aria-label="Remove" className="h-8 px-2 rounded-md text-rose-600 hover:text-rose-700" onClick={() => setRemovingId(s.id)}><Trash2 className="h-3.5 w-3.5" /></button>
               )}
@@ -102,7 +103,7 @@ const ShopsPage: React.FC = () => {
         loading={isLoading}
         error={isError ? new Error('Could not load data') : null}
         onRetry={refetch}
-        getRowClassName={(s: AdminShop) => (s.deletedAt ? 'bg-honey/10' : undefined)}
+        getRowClassName={(s: AdminShop) => (s.deletedAt ? 'bg-muted' : undefined)}
         onRowClick={(s: AdminShop) => openShop(s.id)}
         emptyMessage="No shops yet. Create one to start selling."
         emptyAction={
@@ -111,6 +112,7 @@ const ShopsPage: React.FC = () => {
           </Button>
         }
       />
+      </div>
 
       <ConfirmDialog
         open={removingId !== null}
@@ -148,34 +150,34 @@ const ShopsPage: React.FC = () => {
         <form onSubmit={handleSubmit} className="space-y-4" noValidate>
           <div className="grid sm:grid-cols-2 gap-3">
             <label className="block">
-              <span className="text-xs font-display font-black uppercase tracking-wider text-soil/70">Name</span>
+              <span className="text-xs font-black uppercase tracking-wider text-[#6B7280]">Name</span>
               <Input value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} required />
             </label>
             <label className="block">
-              <span className="text-xs font-display font-black uppercase tracking-wider text-soil/70">Address</span>
+              <span className="text-xs font-black uppercase tracking-wider text-[#6B7280]">Address</span>
               <Input value={form.address} onChange={(e) => setForm((f) => ({ ...f, address: e.target.value }))} />
             </label>
           </div>
           <label className="block">
-            <span className="text-xs font-display font-black uppercase tracking-wider text-soil/70">Description</span>
+            <span className="text-xs font-black uppercase tracking-wider text-[#6B7280]">Description</span>
             <Input value={form.description} onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))} />
           </label>
           <div className="grid sm:grid-cols-3 gap-3">
             <label className="block">
-              <span className="text-xs font-display font-black uppercase tracking-wider text-soil/70">Website</span>
+              <span className="text-xs font-black uppercase tracking-wider text-[#6B7280]">Website</span>
               <Input value={form.website} onChange={(e) => setForm((f) => ({ ...f, website: e.target.value }))} />
             </label>
             <label className="block">
-              <span className="text-xs font-display font-black uppercase tracking-wider text-soil/70">Phone</span>
+              <span className="text-xs font-black uppercase tracking-wider text-[#6B7280]">Phone</span>
               <Input value={form.phone} onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))} />
             </label>
             <label className="block">
-              <span className="text-xs font-display font-black uppercase tracking-wider text-soil/70">Email</span>
+              <span className="text-xs font-black uppercase tracking-wider text-[#6B7280]">Email</span>
               <Input value={form.email} onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))} />
             </label>
           </div>
           <label className="block">
-            <span className="text-xs font-display font-black uppercase tracking-wider text-soil/70">Employees</span>
+            <span className="text-xs font-black uppercase tracking-wider text-[#6B7280]">Employees</span>
             <Input value={form.employees} onChange={(e) => setForm((f) => ({ ...f, employees: e.target.value }))} placeholder="2" />
           </label>
           <Button type="submit" disabled={create.isPending || update.isPending} className="w-full">

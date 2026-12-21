@@ -18,7 +18,7 @@ const TextField = React.forwardRef<HTMLInputElement, TextFieldProps>(
     return (
       <label className="flex flex-col gap-1.5">
         {label ? (
-          <span className="text-xs font-display font-black uppercase tracking-wider text-soil/70">{label}</span>
+          <span className="text-xs font-black uppercase tracking-wider text-[#6B7280]">{label}</span>
         ) : null}
         <Input
           ref={ref}
@@ -29,7 +29,7 @@ const TextField = React.forwardRef<HTMLInputElement, TextFieldProps>(
           {...props}
         />
         {helpText ? (
-          <span id={`${inputId}-help`} className={cn('text-xs', error ? 'text-rose font-medium' : 'text-soil/50')}>
+          <span id={`${inputId}-help`} className={cn('text-xs', error ? 'text-rose font-medium' : 'text-[#9CA3AF]')}>
             {helpText}
           </span>
         ) : null}

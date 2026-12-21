@@ -20,8 +20,8 @@ export function AdminPage({ children }: { children: React.ReactNode }) {
 
   if (!isReady || !user) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-wheat">
-        <p className="text-sm text-soil/50">Checking session…</p>
+      <div className="min-h-screen flex items-center justify-center bg-muted">
+        <p className="text-sm text-[#9CA3AF]">Checking session…</p>
       </div>
     );
   }

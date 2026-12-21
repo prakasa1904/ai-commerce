@@ -163,9 +163,9 @@ const ProductsPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <p className="font-display text-honey font-bold text-sm tracking-[0.3em] uppercase">Admin · Products</p>
-          <h2 className="mt-2 text-2xl font-black text-forest font-display">Harvest listings</h2>
-          <p className="mt-1 text-sm text-soil/60">Create and edit products, then link them to one or more of your shops.</p>
+          <p className="text-xs font-black uppercase tracking-[0.25em] text-[#9CA3AF]">Admin · Products</p>
+          <h2 className="mt-2 text-2xl font-bold text-[#31353B]">Harvest listings</h2>
+          <p className="mt-1 text-sm text-[#6B7280]">Create and edit products, then link them to one or more of your shops.</p>
         </div>
         <Button onClick={openCreate} className="shrink-0">
           <Package className="h-4 w-4 mr-1.5" /> New product
@@ -178,14 +178,15 @@ const ProductsPage: React.FC = () => {
           placeholder="Search by name…"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          className="max-w-md rounded-full"
+          className="max-w-md rounded-lg bg-[#F9FAFB] border-secondary focus-visible:ring-green"
         />
-        <label className="inline-flex items-center gap-2 text-sm text-soil/70">
-          <input type="checkbox" checked={showDeleted} onChange={(e) => setShowDeleted(e.target.checked)} disabled={!isAdmin} className="rounded border-wheat/60 bg-card accent-forest disabled:opacity-50 disabled:cursor-not-allowed" />
+        <label className="inline-flex items-center gap-2 text-sm text-[#6B7280]">
+          <input type="checkbox" checked={showDeleted} onChange={(e) => setShowDeleted(e.target.checked)} disabled={!isAdmin} className="rounded border-[#E4E7EB] bg-white accent-green disabled:opacity-50 disabled:cursor-not-allowed" />
           Show removed
         </label>
       </div>
 
+      <div className="overflow-x-auto">
       <DataTable
         columns={[
           {
@@ -194,24 +195,24 @@ const ProductsPage: React.FC = () => {
             render: (p: AdminProduct) => (
               <div>
                 <div className="font-semibold">{p.title}</div>
-                <div className="text-xs text-soil/60">{p.description.slice(0, 60)}{p.description.length > 60 ? '…' : ''}</div>
+                <div className="text-xs text-[#6B7280]">{p.description.slice(0, 60)}{p.description.length > 60 ? '…' : ''}</div>
               </div>
             ),
           },
           { header: 'Price', accessor: 'price', render: (p: AdminProduct) => formatRp(p.price) },
           { header: 'Unit', accessor: 'unit' },
           { header: 'Stock', accessor: 'stock', render: (p: AdminProduct) => p.stock.toLocaleString('id-ID') },
-          { header: 'Shops', accessor: 'shopCount', className: 'w-16', render: (p: AdminProduct) => <Badge variant="secondary">{p.shopCount}</Badge> },
+          { header: 'Shops', accessor: 'shopCount', className: 'w-16', render: (p: AdminProduct) => <Badge>{p.shopCount}</Badge> },
           { header: 'Category', accessor: 'category', className: 'w-28' },
-          { header: 'Status', accessor: 'deletedAt', className: 'w-24', render: (p: AdminProduct) => p.deletedAt ? <Badge variant="destructive">Removed</Badge> : <Badge variant="secondary">Active</Badge> },
+          { header: 'Status', accessor: 'deletedAt', className: 'w-24', render: (p: AdminProduct) => p.deletedAt ? <Badge className="bg-[#E5E7EB] text-[#6B7280]">Removed</Badge> : <Badge variant="secondary">Active</Badge> },
           { header: 'Actions', accessor: 'id', className: 'w-52', render: (p: AdminProduct) => (
             <div className="flex items-center gap-1.5">
-              <button type="button" className="h-8 px-2 rounded-md text-xs text-forest/70 hover:text-forest" onClick={() => openEdit(p)}>Edit</button>
-              <button type="button" aria-label="Link to shops" className="h-8 px-2 rounded-md text-forest/70 hover:text-forest" onClick={() => setLinkingId(p.id)}>
+              <button type="button" className="h-8 px-2 rounded-md text-xs text-[#6B7280] hover:text-[#31353B]" onClick={() => openEdit(p)}>Edit</button>
+              <button type="button" aria-label="Link to shops" className="h-8 px-2 rounded-md text-[#6B7280] hover:text-[#31353B]" onClick={() => setLinkingId(p.id)}>
                 <LinkIcon className="h-3.5 w-3.5" />
               </button>
               {p.deletedAt ? (
-                <button type="button" aria-label="Restore" className="h-8 px-2 rounded-md text-forest/70 hover:text-forest" onClick={() => setRestoringId(p.id)}><RotateCw className="h-3.5 w-3.5" /></button>
+                <button type="button" aria-label="Restore" className="h-8 px-2 rounded-md text-[#6B7280] hover:text-[#31353B]" onClick={() => setRestoringId(p.id)}><RotateCw className="h-3.5 w-3.5" /></button>
               ) : (
                 <button type="button" aria-label="Remove" className="h-8 px-2 rounded-md text-rose-600 hover:text-rose-700" onClick={() => setRemovingId(p.id)}><Trash2 className="h-3.5 w-3.5" /></button>
               )}
@@ -222,7 +223,7 @@ const ProductsPage: React.FC = () => {
         loading={isLoading}
         error={isError ? new Error('Could not load data') : null}
         onRetry={refetch}
-        getRowClassName={(p: AdminProduct) => (p.deletedAt ? 'bg-honey/10' : undefined)}
+        getRowClassName={(p: AdminProduct) => (p.deletedAt ? 'bg-muted' : undefined)}
         emptyMessage="No products yet. Create one to start listing."
         emptyAction={
           <Button variant="default" size="sm" onClick={openCreate}>
@@ -230,6 +231,7 @@ const ProductsPage: React.FC = () => {
           </Button>
         }
       />
+      </div>
 
       <ConfirmDialog
         open={removingId !== null}
@@ -293,7 +295,7 @@ const ProductsPage: React.FC = () => {
             required
           />
           <label className="block">
-            <span className="text-xs font-display font-black uppercase tracking-wider text-soil/70">Unit</span>
+            <span className="text-xs font-black uppercase tracking-wider text-[#6B7280]">Unit</span>
             <Input value={form.unit} onChange={(e) => handleFieldChange('unit', e.target.value)} className="mt-1" placeholder="kg" />
           </label>
           <TextField
@@ -307,7 +309,7 @@ const ProductsPage: React.FC = () => {
             placeholder="0"
           />
           <label className="block">
-            <span className="text-xs font-display font-black uppercase tracking-wider text-soil/70">Category</span>
+            <span className="text-xs font-black uppercase tracking-wider text-[#6B7280]">Category</span>
             <Select
               value={form.category}
               onChange={(e) => setForm((f) => ({ ...f, category: e.target.value as ProductCategory }))}
@@ -325,7 +327,7 @@ const ProductsPage: React.FC = () => {
             placeholder="https://…"
           />
           <label className="block">
-            <span className="text-xs font-display font-black uppercase tracking-wider text-soil/70">Description</span>
+            <span className="text-xs font-black uppercase tracking-wider text-[#6B7280]">Description</span>
             <textarea
               value={form.description}
               onChange={(e) => handleFieldChange('description', e.target.value)}
@@ -334,8 +336,8 @@ const ProductsPage: React.FC = () => {
             />
           </label>
           <label className="flex items-center gap-2">
-            <input type="checkbox" checked={form.wholesale} onChange={(e) => setForm((f) => ({ ...f, wholesale: e.target.checked }))} className="rounded border-wheat/60 bg-card accent-forest" />
-            <span className="text-sm text-forest">Wholesale lot</span>
+            <input type="checkbox" checked={form.wholesale} onChange={(e) => setForm((f) => ({ ...f, wholesale: e.target.checked }))} className="rounded border-[#E4E7EB] bg-white accent-green" />
+            <span className="text-sm text-[#31353B]">Wholesale lot</span>
           </label>
           <Button type="submit" disabled={submitDisabled} className="w-full">
             {submitDisabled ? <Loader2 className="h-4 w-4 animate-spin mr-1.5" /> : null}
@@ -374,16 +376,16 @@ function ProductShopLinkDialog({ productId, onClose }: { productId: number | nul
   return (
     <div className="space-y-3">
       <div>
-        <h3 className="text-xs font-display font-black uppercase tracking-wider text-soil/70 mb-2">Listed in {linked.length} shop{linked.length === 1 ? '' : 's'}</h3>
+        <h3 className="text-xs font-black uppercase tracking-wider text-[#6B7280] mb-2">Listed in {linked.length} shop{linked.length === 1 ? '' : 's'}</h3>
         {linked.length === 0 ? (
-          <p className="text-sm text-soil/50">Not listed in any shop yet.</p>
+          <p className="text-sm text-[#9CA3AF]">Not listed in any shop yet.</p>
         ) : (
-          <ul className="divide-y divide-wheat/40">
+          <ul className="divide-y divide-[#E4E7EB]">
             {linked.map((l: ProductShopLink) => (
               <li key={l.shopId} className="flex items-center justify-between gap-3 py-2">
-                <span className="text-sm text-forest">{l.shopName}</span>
-                <span className="text-xs text-soil/50">Stock {l.stock.toLocaleString('id-ID')}</span>
-                <button type="button" aria-label={`Unlink ${l.shopName}`} className="h-8 px-2 rounded-md text-forest/70 hover:text-forest" onClick={() => setUnlinking(l)}>
+                <span className="text-sm text-[#31353B]">{l.shopName}</span>
+                <span className="text-xs text-[#9CA3AF]">Stock {l.stock.toLocaleString('id-ID')}</span>
+                <button type="button" aria-label={`Unlink ${l.shopName}`} className="h-8 px-2 rounded-md text-[#6B7280] hover:text-[#31353B]" onClick={() => setUnlinking(l)}>
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>
               </li>
@@ -391,10 +393,10 @@ function ProductShopLinkDialog({ productId, onClose }: { productId: number | nul
           </ul>
         )}
       </div>
-      <div className="border-t border-wheat/40 pt-3">
-        <h3 className="text-xs font-display font-black uppercase tracking-wider text-soil/70 mb-2">Link to another shop</h3>
+      <div className="border-t border-[#E4E7EB] pt-3">
+        <h3 className="text-xs font-black uppercase tracking-wider text-[#6B7280] mb-2">Link to another shop</h3>
         <label className="block">
-          <span className="text-xs font-display font-black uppercase tracking-wider text-soil/70">Shop</span>
+          <span className="text-xs font-black uppercase tracking-wider text-[#6B7280]">Shop</span>
           <Select value={selectedShop} onChange={(e) => setSelectedShop(e.target.value ? Number(e.target.value) : '')} className="mt-1">
             <option value="">Choose a shop…</option>
             {userShops.map((s: AdminShop) => (
@@ -404,11 +406,11 @@ function ProductShopLinkDialog({ productId, onClose }: { productId: number | nul
         </label>
         <div className="grid sm:grid-cols-2 gap-3">
           <label className="block">
-            <span className="text-xs font-display font-black uppercase tracking-wider text-soil/70">Shop price (optional)</span>
+            <span className="text-xs font-black uppercase tracking-wider text-[#6B7280]">Shop price (optional)</span>
             <Input type="number" min={0} value={price} onChange={(e) => setPrice(e.target.value)} className="mt-1" placeholder="Overrides base price" />
           </label>
           <label className="block">
-            <span className="text-xs font-display font-black uppercase tracking-wider text-soil/70">Stock</span>
+            <span className="text-xs font-black uppercase tracking-wider text-[#6B7280]">Stock</span>
             <Input type="number" min={0} value={stock} onChange={(e) => setStock(e.target.value)} className="mt-1" placeholder="0" />
           </label>
         </div>

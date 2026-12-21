@@ -41,15 +41,15 @@ function NavIcon({ name }: { name: NavIconName }) {
 }
 
 export function AdminNavLink({ to, label, icon, active, compact = false }: AdminNavLinkProps) {
-  const activeClass = active ? 'bg-forest text-cream' : 'text-forest/60 hover:bg-cream hover:text-forest';
-
   if (compact) {
     return (
       <Link
         to={to}
         title={label}
         aria-label={label}
-        className={`h-10 w-10 flex items-center justify-center rounded-xl transition-colors ${activeClass}`}
+        className={`h-10 w-10 flex items-center justify-center rounded-xl transition-colors ${
+          active ? 'bg-green/10 text-green' : 'text-[#6B7280] hover:bg-muted hover:text-[#31353B]'
+        }`}
       >
         <NavIcon name={icon} />
       </Link>
@@ -59,17 +59,16 @@ export function AdminNavLink({ to, label, icon, active, compact = false }: Admin
   return (
     <Link
       to={to}
-      className={`group flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all border-l-4 ${
+      className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-colors border-l-3 shrink-0 ${
         active
-          ? 'border-honey bg-forest/5 font-black text-forest pl-3'
-          : 'border-transparent text-forest/60 hover:bg-cream hover:text-forest'
+          ? 'border-green bg-green/10 font-semibold text-green'
+          : 'border-transparent text-[#31353B] hover:bg-muted'
       }`}
     >
-      <span aria-hidden className={`mt-1 h-2 w-2 shrink-0 rounded-full bg-honey ${active ? 'opacity-100' : 'opacity-0'}`} />
-      <span className={`shrink-0 ${active ? 'text-forest' : 'text-forest/50'}`}>
+      <span aria-hidden className="shrink-0">
         <NavIcon name={icon} />
       </span>
-      <span className={`${active ? 'font-black text-forest' : 'opacity-70'}`}>{label}</span>
+      <span>{label}</span>
     </Link>
   );
 }

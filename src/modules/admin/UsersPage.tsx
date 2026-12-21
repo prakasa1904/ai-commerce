@@ -9,6 +9,7 @@ import { TextField } from '../../presentation/components/ui/textfield';
 import { Trash2, UserPlus, RotateCw } from 'lucide-react';
 import { DataTable } from '../../presentation/components/molecules/DataTable';
 import { useAuthContext } from '../../application/providers/AuthProvider';
+import { HttpError } from '../../infrastructure/api/adminApi';
 import { useAdminUsers, useAdminUserMutations } from '../../application/hooks/useAdminUsers';
 import type { AdminUser, UserRole } from '../../domain/types/admin';
 
@@ -47,10 +48,11 @@ const UsersPage: React.FC = () => {
   const [removingId, setRemovingId] = useState<number | null>(null);
   const [restoringId, setRestoringId] = useState<number | null>(null);
 
-  const { data: users = [], isLoading, isError, refetch } = useAdminUsers(token, {
+  const { data: users = [], isLoading, isError, error, refetch } = useAdminUsers(token, {
     q: query || undefined,
     includeDeleted: showDeleted || undefined,
   });
+  const usersErrorStatus = error instanceof HttpError ? error.status : undefined;
   const { create, update, remove, restore } = useAdminUserMutations(token);
 
   const openCreate = () => {
@@ -143,9 +145,9 @@ const UsersPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <p className="font-display text-honey font-bold text-sm tracking-[0.3em] uppercase">Admin · Users</p>
-          <h2 className="mt-2 text-2xl font-black text-forest font-display">Manage accounts</h2>
-          <p className="mt-1 text-sm text-soil/60">Buyers and sellers. Only platform admins can delete accounts.</p>
+          <p className="text-xs font-black uppercase tracking-[0.25em] text-[#9CA3AF]">Admin · Users</p>
+          <h2 className="mt-2 text-2xl font-bold text-[#31353B]">Manage accounts</h2>
+          <p className="mt-1 text-sm text-[#6B7280]">Buyers and sellers. Only platform admins can delete accounts.</p>
         </div>
         {isAdmin && (
           <Button onClick={openCreate} variant="default" className="shrink-0">
@@ -160,19 +162,20 @@ const UsersPage: React.FC = () => {
           placeholder="Search by name or email…"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          className="max-w-md rounded-full"
+          className="max-w-md rounded-lg bg-[#F9FAFB] border-secondary focus-visible:ring-green"
         />
-        <label className="inline-flex items-center gap-2 text-sm text-soil/70">
+        <label className="inline-flex items-center gap-2 text-sm text-[#6B7280]">
           <input
             type="checkbox"
             checked={showDeleted}
             onChange={(e) => setShowDeleted(e.target.checked)}
-            className="rounded border-wheat/60 bg-card accent-forest"
+            className="rounded border-[#E4E7EB] bg-white accent-green"
           />
           Show removed
         </label>
       </div>
 
+      <div className="overflow-x-auto">
       <DataTable
         columns={[
           {
@@ -180,17 +183,17 @@ const UsersPage: React.FC = () => {
             accessor: 'username',
             render: (u: AdminUser) => (
               <div className="flex items-center gap-2.5">
-                <div className="h-8 w-8 rounded-full bg-forest/10 flex items-center justify-center text-forest font-display font-black text-xs">
+                <div className="h-8 w-8 rounded-full bg-green/10 flex items-center justify-center text-green font-bold text-xs">
                   {String(u.username[0]).toUpperCase()}
                 </div>
                 <div>
                   <div className="font-semibold">{u.username}</div>
-                  <div className="text-xs text-soil/60">{u.email}</div>
+                  <div className="text-xs text-[#6B7280]">{u.email}</div>
                   <div className="mt-0.5 inline-flex">
-                    <Badge variant={u.role === 'seller' ? 'secondary' : 'default'}>{u.role}</Badge>
+                    <Badge>{u.role}</Badge>
                   </div>
                 </div>
-                {u.deletedAt && <Badge variant="destructive">Removed</Badge>}
+                {u.deletedAt && <Badge className="bg-[#E5E7EB] text-[#6B7280]">Removed</Badge>}
               </div>
             ),
           },
@@ -198,7 +201,7 @@ const UsersPage: React.FC = () => {
             header: 'Role',
             accessor: 'isAdmin',
             render: (u: AdminUser) => (
-              u.isAdmin ? <Badge variant="secondary">Admin</Badge> : <Badge>Member</Badge>
+              u.isAdmin ? <Badge>Admin</Badge> : <Badge>Member</Badge>
             ),
           },
           {
@@ -220,7 +223,7 @@ const UsersPage: React.FC = () => {
                     <button
                       type="button"
                       aria-label="Restore user"
-                      className="h-8 px-2 rounded-md text-forest/70 hover:text-forest"
+                      className="h-8 px-2 rounded-md text-[#6B7280] hover:text-[#31353B]"
                       onClick={() => setRestoringId(u.id)}
                     >
                       <RotateCw className="h-3.5 w-3.5" />
@@ -242,9 +245,9 @@ const UsersPage: React.FC = () => {
         ]}
         data={users}
         loading={isLoading}
-        error={isError ? new Error('Could not load data') : null}
-        onRetry={refetch}
-        getRowClassName={(u: AdminUser) => (u.deletedAt ? 'bg-honey/10' : undefined)}
+        error={isError ? new Error(usersErrorStatus === 403 ? 'Only platform admins can view accounts.' : 'Could not load data') : null}
+        onRetry={usersErrorStatus === 403 ? undefined : refetch}
+        getRowClassName={(u: AdminUser) => (u.deletedAt ? 'bg-muted' : undefined)}
         emptyMessage="No accounts yet."
         emptyAction={
           isAdmin ? (
@@ -254,6 +257,7 @@ const UsersPage: React.FC = () => {
           ) : undefined
         }
       />
+      </div>
 
       <ConfirmDialog
         open={removingId !== null}
@@ -310,7 +314,7 @@ const UsersPage: React.FC = () => {
             error={errors.email}
           />
           <label className="block">
-            <span className="text-xs font-display font-black uppercase tracking-wider text-soil/70">Role</span>
+            <span className="text-xs font-black uppercase tracking-wider text-[#6B7280]">Role</span>
             <Select
               value={form.role}
               onChange={(e) => setForm((f) => ({ ...f, role: e.target.value as UserRole }))}
@@ -326,9 +330,9 @@ const UsersPage: React.FC = () => {
                 type="checkbox"
                 checked={form.isAdmin}
                 onChange={(e) => setForm((f) => ({ ...f, isAdmin: e.target.checked }))}
-                className="rounded border-wheat/60 bg-card accent-forest"
+                className="rounded border-[#E4E7EB] bg-white accent-green"
               />
-              <span className="text-sm text-forest">Platform admin</span>
+              <span className="text-sm text-[#31353B]">Platform admin</span>
             </label>
           )}
           <TextField
