@@ -1,6 +1,115 @@
 # 🌾 Farm Marketplace
 
-A fresh farm-to-table marketplace web app where local farmers sell and buyers shop **fresh produce, grains, dairy, and supplies** straight from local farms.
+> [!IMPORTANT]
+> **Build this project with OpenAI Codex running IFM K2 Horizon.** The storefront and admin redesign in this repo were made by
+> Codex CLI with the `IFM/K2-Horizon-375B-A23B` model through the IFM LLM gateway. Codex needs a little setup to work
+> reliably with K2 Horizon: follow [Use Codex with IFM K2 Horizon](#-use-codex-with-ifm-k2-horizon) below.
+
+## 🤖 Use Codex with IFM K2 Horizon
+
+Codex can use the IFM gateway as a model provider. To edit files reliably with K2 Horizon it needs **a model catalog
+entry for the model**. Codex has no built-in metadata for K2 Horizon, so without one it falls back to defaults: it
+leaves out its `apply_patch` tool and warns "Model metadata … not found". Because the model still tries to call
+`apply_patch`, the call comes back as raw `<ifm|tool_calls>` text and the task stops.
+[`tools/codex-k2/make_catalog.py`](tools/codex-k2/make_catalog.py) adds the entry: Codex's real `apply_patch` tool, a
+256K context window and low/medium/high reasoning.
+
+### 1. Prerequisites
+
+- **Codex CLI**: `npm install -g @openai/codex`. (The ChatGPT desktop app also ships one at
+  `/Applications/ChatGPT.app/Contents/Resources/codex`.)
+- **Python 3** (the macOS system `/usr/bin/python3` is fine).
+- **An IFM API key** (`IFM-v1_...`) from the IFM platform console. Keep it out of source code and git.
+
+### 2. Generate the model catalog
+
+```bash
+python3 tools/codex-k2/make_catalog.py
+```
+
+This writes `~/.codex/ifm-model-catalog.json`, built from your installed Codex version, and prints its full path.
+
+### 3. Configure Codex
+
+Back up `~/.codex/config.toml`, then add these lines. Use the absolute catalog path that step 2 printed, and put your
+API key in `experimental_bearer_token`:
+
+```toml
+model_provider = "ifm"
+model = "IFM/K2-Horizon-375B-A23B"
+model_context_window = 262144            # K2 allows 524288; smaller sessions keep tool calls reliable
+model_auto_compact_token_limit = 150000  # summarise the session before it gets long
+model_reasoning_effort = "high"          # IFM accepts low, medium or high only
+model_catalog_json = "/Users/<you>/.codex/ifm-model-catalog.json"
+
+[model_providers.ifm]
+name = "IFM"
+base_url = "https://api.ifm.ai/v1"
+experimental_bearer_token = "IFM-v1_your_key_here"   # read directly by the CLI and the desktop app
+wire_api = "responses"
+
+# Optional: keep your OpenAI setup available with `codex -p openai`
+[profiles.openai]
+model_provider = "openai"
+model = "gpt-5.5"
+```
+
+Then keep the file private, since it now holds your key:
+
+```bash
+chmod 600 ~/.codex/config.toml
+```
+
+**Why the key goes in the config file:** the Codex desktop app is opened from the Dock or Finder, so it never sees
+variables from `~/.zshrc`. With `experimental_bearer_token` in `config.toml`, both the CLI and the desktop app read
+the key directly every time they start, with nothing else to set up. Restart the desktop app once (Cmd+Q, then open it)
+after editing the config. Never commit `config.toml` or paste it anywhere: it contains your key.
+
+<details>
+<summary>Alternative: keep the key out of the config (CLI only)</summary>
+
+Replace `experimental_bearer_token = "…"` with `env_key = "IFM_API_KEY"`, and add
+`export IFM_API_KEY="$(cat /path/to/your/ifm-credentials-file)"` to `~/.zshrc`. This works for `codex` in a terminal.
+The desktop app won't see the variable unless you also run `launchctl setenv IFM_API_KEY "$IFM_API_KEY"` after each login.
+
+</details>
+
+### 4. Test it
+
+```bash
+mkdir -p /tmp/codex-k2-test && cd /tmp/codex-k2-test && printf 'title: old\n' > notes.txt
+codex exec --skip-git-repo-check -s workspace-write "Change old to new in notes.txt" </dev/null
+cat notes.txt   # → title: new
+```
+
+The output header should show `provider: ifm`, with no "Model metadata not found" warning and no `<ifm|tool_calls>`
+text. `</dev/null` matters: `codex exec` waits for stdin when it isn't run from a terminal.
+
+### Working well with K2 Horizon
+
+These come from building this repo and [prakasa1904/ai-hrapp](https://github.com/prakasa1904/ai-hrapp) with Codex on
+K2. The full analysis, with numbers from Codex's session logs, is in its
+[`prompts/CONTEXT.md`](https://github.com/prakasa1904/ai-hrapp/blob/main/prompts/CONTEXT.md).
+
+- **Keep sessions under about 150K tokens.** Tool calls get unreliable in long sessions (one run broke at ~210K).
+  Auto-compact at 150K handles this: in our runs it shrank the context from ~147K to ~15K.
+- **Give small, focused prompts** (one phase per run) and run `npm run build` or the tests between them. When a run
+  ends early, start a short follow-up prompt that names the exact errors.
+- **List the real tools at the top of a prompt**, for example: "Use only `exec_command`, `apply_patch` and
+  `update_plan`. There is no `plan_mode` tool." The model sometimes invents tool names (`plan_mode`, `exec_patch`),
+  and such a call ends the run.
+- **Name the library versions and APIs.** K2's knowledge lags new releases (it wrote TanStack Form v0 code against
+  v1). Ask it to read the installed type definitions under `node_modules`.
+- **Check the UI yourself.** Codex can't see the page, so layout bugs only show up in a browser.
+- **Commits and pushes need full access.** In the `workspace-write` sandbox `.git` is read-only, so run
+  `codex exec -s danger-full-access …` yourself for git work.
+- **Expect lots of input tokens.** Codex resends the whole conversation on every request (99% cached), so a 250-step
+  session sends ~20M input tokens. Check your plan's daily quota.
+
+### Undo
+
+Restore your `config.toml` backup (or remove the lines above, including the key) and delete
+`~/.codex/ifm-model-catalog.json`.
 
 ---
 
