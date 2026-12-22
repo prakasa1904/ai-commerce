@@ -19,19 +19,9 @@ leaves out its `apply_patch` tool and warns "Model metadata … not found". Beca
 - **Codex CLI**: `npm install -g @openai/codex`. (The ChatGPT desktop app also ships one at
   `/Applications/ChatGPT.app/Contents/Resources/codex`.)
 - **Python 3** (the macOS system `/usr/bin/python3` is fine).
-- **An IFM API key** (`IFM-v1_...`) from the IFM platform console. Keep it out of source code.
+- **An IFM API key** (`IFM-v1_...`) from the IFM platform console. Keep it out of source code and git.
 
-### 2. Put the API key in an environment variable
-
-Add this to `~/.zshrc` (or your shell profile). It reads the key from a file, so the key itself isn't in your profile:
-
-```bash
-export IFM_API_KEY="$(cat /path/to/your/ifm-credentials-file)"
-```
-
-Open a new terminal, then check with `echo ${#IFM_API_KEY}` (it should print a length, not 0).
-
-### 3. Generate the model catalog
+### 2. Generate the model catalog
 
 ```bash
 python3 tools/codex-k2/make_catalog.py
@@ -39,9 +29,10 @@ python3 tools/codex-k2/make_catalog.py
 
 This writes `~/.codex/ifm-model-catalog.json`, built from your installed Codex version, and prints its full path.
 
-### 4. Configure Codex
+### 3. Configure Codex
 
-Back up `~/.codex/config.toml`, then add these lines. Use the absolute catalog path that step 3 printed:
+Back up `~/.codex/config.toml`, then add these lines. Use the absolute catalog path that step 2 printed, and put your
+API key in `experimental_bearer_token`:
 
 ```toml
 model_provider = "ifm"
@@ -54,7 +45,7 @@ model_catalog_json = "/Users/<you>/.codex/ifm-model-catalog.json"
 [model_providers.ifm]
 name = "IFM"
 base_url = "https://api.ifm.ai/v1"
-env_key = "IFM_API_KEY"
+experimental_bearer_token = "IFM-v1_your_key_here"   # read directly by the CLI and the desktop app
 wire_api = "responses"
 
 # Optional: keep your OpenAI setup available with `codex -p openai`
@@ -63,10 +54,27 @@ model_provider = "openai"
 model = "gpt-5.5"
 ```
 
-If you use the Codex desktop app, restart it after changing the config. GUI apps don't read `~/.zshrc`, so make the
-key visible to them with `launchctl setenv IFM_API_KEY "$IFM_API_KEY"` (repeat after each reboot).
+Then keep the file private, since it now holds your key:
 
-### 5. Test it
+```bash
+chmod 600 ~/.codex/config.toml
+```
+
+**Why the key goes in the config file:** the Codex desktop app is opened from the Dock or Finder, so it never sees
+variables from `~/.zshrc`. With `experimental_bearer_token` in `config.toml`, both the CLI and the desktop app read
+the key directly every time they start, with nothing else to set up. Restart the desktop app once (Cmd+Q, then open it)
+after editing the config. Never commit `config.toml` or paste it anywhere: it contains your key.
+
+<details>
+<summary>Alternative: keep the key out of the config (CLI only)</summary>
+
+Replace `experimental_bearer_token = "…"` with `env_key = "IFM_API_KEY"`, and add
+`export IFM_API_KEY="$(cat /path/to/your/ifm-credentials-file)"` to `~/.zshrc`. This works for `codex` in a terminal.
+The desktop app won't see the variable unless you also run `launchctl setenv IFM_API_KEY "$IFM_API_KEY"` after each login.
+
+</details>
+
+### 4. Test it
 
 ```bash
 mkdir -p /tmp/codex-k2-test && cd /tmp/codex-k2-test && printf 'title: old\n' > notes.txt
@@ -100,7 +108,8 @@ K2. The full analysis, with numbers from Codex's session logs, is in its
 
 ### Undo
 
-Restore your `config.toml` backup (or remove the lines above) and delete `~/.codex/ifm-model-catalog.json`.
+Restore your `config.toml` backup (or remove the lines above, including the key) and delete
+`~/.codex/ifm-model-catalog.json`.
 
 ---
 
